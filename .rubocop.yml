@@ -6,7 +6,8 @@ AllCops:
   Exclude:
     - "vendor/**/*"
     - "pkg/**/*"
-    # Generated from the shared NodeRings API code; see CONTRIBUTING.md.
+    # Generated copies of the NodeRings API client (the source is libraries/ in the
+    # noderings cookbook); never edited or linted here. See CONTRIBUTING.md.
     - "lib/vagrant-noderings/api/**/*"
 
 Style/StringLiterals:
@@ -15,8 +16,29 @@ Style/StringLiterals:
 Style/Documentation:
   Enabled: false
 
+# Metrics: only the cops the code passes at RuboCop's defaults are on. The others would
+# need refactors first (offenses at the defaults: MethodLength 15, AbcSize 12,
+# BlockLength 4, CyclomaticComplexity 2, PerceivedComplexity 2, ClassLength 1,
+# ModuleLength 1).
 Metrics:
   Enabled: false
+
+Metrics/BlockNesting:
+  Enabled: true
+
+Metrics/CollectionLiteralLength:
+  Enabled: true
+
+Metrics/ParameterLists:
+  Enabled: true
+
+# A `rubocop:disable` that no longer hides anything is an offense, and a block-level
+# disable must be closed with `rubocop:enable`.
+Lint/RedundantCopDisableDirective:
+  Enabled: true
+
+Lint/MissingCopEnableDirective:
+  Enabled: true
 
 Layout/LineLength:
   Max: 140

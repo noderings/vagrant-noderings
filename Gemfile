@@ -14,5 +14,7 @@ end
 group :test do
   gem "rake"
   gem "rspec", "~> 3.13"
-  gem "rubocop", "~> 1.69", require: false
+  # Patch-level pin: new minors add cops (NewCops is enabled) and there is no Gemfile.lock.
+  # 1.90 is the RuboCop that Cookstyle 9.0.0 uses in the NodeRings Chef repositories.
+  gem "rubocop", "~> 1.90.0", require: false
 end

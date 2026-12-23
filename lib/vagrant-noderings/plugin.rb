@@ -46,7 +46,7 @@ module VagrantPlugins
 
         logger = Log4r::Logger.new("vagrant_noderings") # registered globally by name
         logger.outputters = Log4r::Outputter.stderr
-        logger.level = level # rubocop:disable Lint/UselessSetterCall
+        logger.level = level # rubocop:disable Lint/UselessSetterCall -- the logger is registered globally
       end
     end
   end
